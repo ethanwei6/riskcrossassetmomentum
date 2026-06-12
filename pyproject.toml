@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risk-managed-cross-asset-momentum"
+version = "0.1.0"
+description = "Cross-asset time-series momentum research with volatility targeting and risk decomposition."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "yfinance>=0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+viz = [
+  "matplotlib>=3.7",
+  "seaborn>=0.13",
+  "plotly>=5.0",
+]
+research-comparison = [
+  "scikit-learn>=1.3",
+  "statsmodels>=0.14",
+]
+
+[project.scripts]
+risk-momentum = "risk_momentum.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

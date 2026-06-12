@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Risk-Managed Momentum Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cross-Asset Time-Series Momentum</p>
+          <h1>Risk-Managed Momentum Dashboard</h1>
+        </div>
+        <div class="run-meta">
+          <span id="dataLabel">Loading data</span>
+          <span id="dataMode">pending</span>
+        </div>
+      </header>
+
+      <section class="control-strip" aria-label="Backtest replay controls">
+        <label class="dataset-label" for="datasetSelect">Dataset</label>
+        <select id="datasetSelect" aria-label="Dataset"></select>
+        <button id="playButton" type="button">Play</button>
+        <button id="resetButton" type="button">Reset</button>
+        <label class="slider-label" for="timeSlider">Replay Date</label>
+        <input id="timeSlider" type="range" min="0" max="100" value="0" />
+        <output id="currentDate">-</output>
+      </section>
+
+      <section class="metrics-grid" aria-label="Strategy metrics">
+        <div class="metric">
+          <span>Growth of 1</span>
+          <strong id="metricEquity">-</strong>
+        </div>
+        <div class="metric">
+          <span>Drawdown</span>
+          <strong id="metricDrawdown">-</strong>
+        </div>
+        <div class="metric">
+          <span>Rolling Vol</span>
+          <strong id="metricVol">-</strong>
+        </div>
+        <div class="metric">
+          <span>Gross Exposure</span>
+          <strong id="metricGross">-</strong>
+        </div>
+        <div class="metric">
+          <span>Turnover</span>
+          <strong id="metricTurnover">-</strong>
+        </div>
+        <div class="metric">
+          <span>Correlation</span>
+          <strong id="metricCorr">-</strong>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-wide">
+          <div class="panel-heading">
+            <h2>Equity Curves</h2>
+            <span>growth of 1</span>
+          </div>
+          <canvas id="equityCanvas" width="980" height="360"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Drawdown</h2>
+            <span>selected strategies</span>
+          </div>
+          <canvas id="drawdownCanvas" width="560" height="320"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Risk Diagnostics</h2>
+            <span>volatility and correlation</span>
+          </div>
+          <canvas id="riskCanvas" width="560" height="320"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Current Allocation</h2>
+            <span>selected strategy weights</span>
+          </div>
+          <canvas id="weightsCanvas" width="560" height="360"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>PCA Exposure</h2>
+            <span>selected strategy</span>
+          </div>
+          <canvas id="pcCanvas" width="560" height="360"></canvas>
+        </article>
+
+        <article class="panel panel-wide">
+          <div class="panel-heading">
+            <h2>Strategy Summary</h2>
+            <span>full-period metrics</span>
+          </div>
+          <div class="table-wrap">
+            <table id="metricsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

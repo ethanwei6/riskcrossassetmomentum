@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Local data and generated outputs
+data/raw/*
+data/processed/*
+reports/figures/*
+reports/generated/*
+dashboard/data/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!reports/figures/.gitkeep
+!reports/generated/.gitkeep
+!dashboard/data/.gitkeep
+!dashboard/data/dashboard_data.json
+
+# Notebooks
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
